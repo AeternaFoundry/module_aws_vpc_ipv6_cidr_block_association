@@ -8,5 +8,13 @@ resource "aws_vpc_ipv6_cidr_block_association" "vpc_ipv6_cidr_block_associations
   ipv6_netmask_length              = each.value.ipv6_netmask_length
   ipv6_pool                        = each.value.ipv6_pool
   region                           = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

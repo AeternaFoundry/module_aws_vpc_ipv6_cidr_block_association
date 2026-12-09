@@ -10,6 +10,9 @@ Optional:
     - ipv6_netmask_length
     - ipv6_pool
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -20,6 +23,10 @@ EOT
     ipv6_netmask_length              = optional(number)
     ipv6_pool                        = optional(string)
     region                           = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
